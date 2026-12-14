@@ -1,0 +1,143 @@
+{
+    "id": "booru",
+    "name": "Booru",
+    "version": "0.9.0",
+    "api": 1,
+    "description": "Search anime pictures on Danbooru, Gelbooru, yande.re, Konachan and Rule34 from a bar popup: click to enlarge, download. Safe by default; an NSFW switch (and, on Rule34, an AI art switch) in the popup.",
+    "icon": "image_search",
+    "bar": {
+        "label": "Booru",
+        "icon": "image_search"
+    },
+    "settings": {
+        "provider": "danbooru",
+        "limit": 20,
+        "popupCentered": true,
+        "downloadDir": "~/Pictures/homework",
+        "gelbooruUser": "",
+        "gelbooruKey": "",
+        "danbooruLogin": "",
+        "danbooruKey": "",
+        "nsfw": false,
+        "allowAi": false,
+        "rule34User": "",
+        "rule34Key": ""
+    },
+    "settingsInfo": {
+        "provider": {
+            "label": "Site",
+            "description": "Where searches go.",
+            "choices": [
+                {
+                    "value": "danbooru",
+                    "label": "Danbooru"
+                },
+                {
+                    "value": "gelbooru",
+                    "label": "Gelbooru"
+                },
+                {
+                    "value": "yandere",
+                    "label": "yande.re"
+                },
+                {
+                    "value": "konachan",
+                    "label": "Konachan"
+                },
+                {
+                    "value": "rule34",
+                    "label": "Rule34"
+                }
+            ],
+            "group": "Search"
+        },
+        "limit": {
+            "label": "Pictures per page",
+            "min": 10,
+            "max": 40,
+            "step": 5,
+            "group": "Search"
+        },
+        "popupCentered": {
+            "label": "Open in the middle of the screen",
+            "description": "Opens the search window centered and wider. The Booru installer applies the required SekaiPop shell patch automatically.",
+            "group": "Search"
+        },
+        "downloadDir": {
+            "label": "Download folder",
+            "description": "Where Download saves. ~ is your home folder; the folder is made if it is not there.",
+            "group": "Download"
+        },
+        "gelbooruUser": {
+            "label": "Gelbooru user id",
+            "group": "Accounts",
+            "description": "Your numeric id: gelbooru.com > Account > My Account. Kept as plain text in the shell's settings; a file saved with set-key.sh takes priority over this field."
+        },
+        "gelbooruKey": {
+            "label": "Gelbooru API key",
+            "group": "Accounts",
+            "description": "gelbooru.com > Account > My Account > API Access Credentials. Kept as plain text in the shell's settings; a file saved with set-key.sh takes priority over this field."
+        },
+        "danbooruLogin": {
+            "label": "Danbooru login (optional)",
+            "group": "Accounts",
+            "description": "With the API key below: lifts the 2-tag limit and gets past Cloudflare. Kept as plain text in the shell's settings; a file saved with set-key.sh takes priority over this field."
+        },
+        "danbooruKey": {
+            "label": "Danbooru API key (optional)",
+            "group": "Accounts",
+            "description": "Danbooru > My Account > API keys. Kept as plain text in the shell's settings; a file saved with set-key.sh takes priority over this field."
+        },
+        "nsfw": {
+            "label": "NSFW",
+            "group": "Search",
+            "description": "Show every rating (Konachan then uses konachan.com). Off = safe pictures only. The same switch as in the popup; not used on Rule34 (adult throughout)."
+        },
+        "allowAi": {
+            "label": "Allow AI art (Rule34)",
+            "group": "Search",
+            "description": "Rule34 only. Off = pictures tagged as AI generated are left out. The same switch as in the popup. Only as reliable as the site's tagging."
+        },
+        "rule34User": {
+            "label": "Rule34 user id",
+            "group": "Accounts",
+            "description": "Your numeric id: rule34.xxx > Account > Options. Kept as plain text in the shell's settings; a file saved with set-key.sh takes priority over this field."
+        },
+        "rule34Key": {
+            "label": "Rule34 API key",
+            "group": "Accounts",
+            "description": "rule34.xxx > Account > Options > API access. Kept as plain text in the shell's settings; a file saved with set-key.sh takes priority over this field."
+        }
+    },
+    "secrets": {
+        "danbooruLogin": {
+            "env": "BOORU_DANBOORU_LOGIN",
+            "file": "~/.config/sekaipop/booru/danbooru-login"
+        },
+        "danbooruKey": {
+            "env": "BOORU_DANBOORU_KEY",
+            "file": "~/.config/sekaipop/booru/danbooru-key"
+        },
+        "gelbooruUser": {
+            "env": "BOORU_GELBOORU_USER",
+            "file": "~/.config/sekaipop/booru/gelbooru-user"
+        },
+        "gelbooruKey": {
+            "env": "BOORU_GELBOORU_KEY",
+            "file": "~/.config/sekaipop/booru/gelbooru-key"
+        },
+        "rule34User": {
+            "env": "BOORU_RULE34_USER",
+            "file": "~/.config/sekaipop/booru/rule34-user"
+        },
+        "rule34Key": {
+            "env": "BOORU_RULE34_KEY",
+            "file": "~/.config/sekaipop/booru/rule34-key"
+        }
+    },
+    "groups": [
+        "Search",
+        "Download",
+        "Accounts"
+    ]
+}
